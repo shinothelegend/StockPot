@@ -94,3 +94,34 @@ contract, or from Basescan, leave the same headroom.
   Create page, and the dashboard on desktop and phone widths.
 
 Not yet exercised on live mainnet: no contracts have been deployed.
+
+## Trust model
+
+| Role | Can | Cannot |
+| --- | --- | --- |
+| Anyone | deposit, trigger a buy, flush the router | choose a worse price than the floor, withdraw |
+| Spender | withdraw the stock and unspent input token, at any time, even while paused | change settings |
+| Owner | pause deposits and buys, change the spender, change the router, recover unrelated tokens | withdraw directly, block withdrawals, change the price pool or tolerance |
+
+**The owner controls the funds**, because the owner can name itself spender. Use a multisig as owner, or call
+`renounceOwnership()` to freeze the spender and router forever (refused while paused). The dashboard shows the
+current owner, spender and pause state, and every change is an event in the history.
+
+A router owner can change the router's percentage and destination; both are events and show on the dashboard.
+
+Not audited.
+
+## Verify everything yourself
+
+1. Open the treasury on Basescan and read `spender`, `owner`, `paused`, `maxDeviationBps` and the totals.
+2. Open the Events tab: `FeeDeposited`, `StockPurchased` and `Withdrawn` are the complete money trail.
+3. Check that deposits minus amounts spent minus input withdrawals equals `pendingInput()`. The dashboard does this
+   sum for you and says so, or shows the difference (tokens sent directly, without `deposit`).
+
+### How the dashboard rebuilds history without an indexer
+
+Base now produces blocks every 0.2 seconds, so `getLogs` from the deployment block would mean hundreds of requests
+within days. Each contract keeps a list of the block numbers in which it emitted an event
+(`activityCount`, `activityBlocks`). The dashboard reads that list and calls `getLogs` for just those blocks. Events
+remain the only record of what happened. Anyone can ignore the list and scan from `startBlock` in
+`deployment.json` to get the same result.
