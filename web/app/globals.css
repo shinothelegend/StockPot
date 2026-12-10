@@ -637,3 +637,49 @@ main {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---- OnchainKit controls, matched to the ledger ---- */
+.send-button {
+  min-height: 44px;
+}
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.who-identity {
+  background: transparent !important;
+  padding: 0 !important;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+:root,
+[data-ock-theme] {
+  --ock-primary: var(--ink) !important;
+  --ock-primary-hover: var(--ink-2) !important;
+  --ock-primary-active: var(--ink-2) !important;
+  --ock-primary-washed: var(--rim-soft) !important;
+  --ock-primary-disabled: var(--ink-3) !important;
+  --ock-foreground: var(--ink) !important;
+  --ock-foreground-muted: var(--ink-3) !important;
+  --ock-foreground-inverse: var(--on-ink) !important;
+  --ock-background: var(--surface) !important;
+  --ock-background-hover: var(--sunken) !important;
+  --ock-background-active: var(--sunken) !important;
+  --ock-background-alternate: var(--sunken) !important;
+  --ock-radius-default: var(--r-control) !important;
+}
+.pot .simmer .send-button {
+  background: var(--copper);
+  color: var(--surface);
+}
+details > summary {
+  list-style: none;
+  width: 100%;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
