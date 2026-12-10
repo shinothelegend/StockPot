@@ -312,4 +312,69 @@ contract FeeToStockTreasuryTest is Test {
         assertEq(treasury.activityBlocks(3, 10).length, 0);
         assertEq(treasury.activityBlocks(0, type(uint256).max).length, 3);
     }
+
+    // ---- fee router ----
+
+    function _router(uint16 bps) internal returns (FeeRouter r) {
+        r = new FeeRouter(address(treasury), community, bps, owner);
+        vm.prank(alice);
+        usdc.approve(address(r), type(uint256).max);
+    }
+
+    function test_routeSplitsByDisclosedShare() public {
+        FeeRouter r = _router(250);
+        vm.expectEmit(true, false, false, true, address(r));
+        emit FeeRouter.Routed(alice, 1_000e6, 25e6, block.timestamp);
+        vm.prank(alice);
+        r.route(1_000e6);
+        assertEq(treasury.pendingInput(), 25e6);
+        assertEq(treasury.totalDeposited(), 25e6);
+        assertEq(usdc.balanceOf(community), 975e6);
+        assertEq(usdc.balanceOf(address(r)), 0);
+        assertEq(r.totalRouted(), 1_000e6);
+        assertEq(r.totalToTreasury(), 25e6);
+    }
+
+    function test_flushSplitsDirectTransfers() public {
+        FeeRouter r = _router(1_000);
+        usdc.mint(address(r), 500e6);
+        vm.prank(bob);
+        r.flush();
+        assertEq(treasury.pendingInput(), 50e6);
+        assertEq(usdc.balanceOf(community), 450e6);
+        vm.expectRevert(FeeRouter.ZeroAmount.selector);
+        r.flush();
+    }
+
+    function test_routerAdmin() public {
+        FeeRouter r = _router(100);
+        vm.expectRevert(abi.encodeWithSelector(Ownable.OwnableUnauthorizedAccount.selector, address(this)));
+        r.setBasisPoints(1);
+
+        vm.startPrank(owner);
+        vm.expectRevert(FeeRouter.InvalidBasisPoints.selector);
+        r.setBasisPoints(10_001);
+        vm.expectRevert(FeeRouter.InvalidDestination.selector);
+        r.setDestination(address(treasury));
+        vm.expectRevert(FeeRouter.ProtectedToken.selector);
+        r.rescueToken(address(usdc), owner, 1);
+        r.setBasisPoints(10_000);
+        r.setDestination(bob);
+        vm.stopPrank();
+
+        vm.prank(alice);
+        r.route(10e6);
+        assertEq(treasury.pendingInput(), 10e6);
+        assertEq(usdc.balanceOf(bob), 0);
+    }
+
+    function testFuzz_routeNeverLosesFunds(uint96 amount, uint16 bps) public {
+        amount = uint96(bound(amount, 1, 1_000_000e6));
+        bps = uint16(bound(bps, 0, 10_000));
+        FeeRouter r = _router(bps);
+        vm.prank(alice);
+        r.route(amount);
+        assertEq(treasury.pendingInput() + usdc.balanceOf(community), amount);
+        assertEq(treasury.pendingInput(), (uint256(amount) * bps) / 10_000);
+    }
 }
