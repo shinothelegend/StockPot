@@ -117,4 +117,94 @@ contract FeeToStockTreasuryTest is Test {
         assertEq(t.totalDeposited(), 990);
         assertEq(t.pendingInput(), 990);
     }
+
+    // ---- buy ----
+
+    function test_anyoneCanBuyEverythingPending() public {
+        _deposit(100e6);
+        _deposit(50e6);
+        vm.prank(bob);
+        uint256 out = treasury.buy(0);
+        assertEq(out, 150e6);
+        assertEq(treasury.pendingInput(), 0);
+        assertEq(treasury.stockBalance(), 150e6);
+        assertEq(treasury.totalStockBought(), 150e6);
+        assertEq(treasury.totalInputSpent(), 150e6);
+        assertEq(treasury.purchaseCount(), 1);
+        assertEq(usdc.allowance(address(treasury), address(router)), 0);
+    }
+
+    function test_buyWithNothingPendingReverts() public {
+        vm.expectRevert(FeeToStockTreasury.NothingPending.selector);
+        treasury.buy(0);
+    }
+
+    function test_callerCannotBuyBelowThePriceFloor() public {
+        _deposit(100e6);
+        router.setRate(9_699); // just worse than the 3% tolerance at tick 0 (1:1)
+        vm.prank(bob);
+        vm.expectRevert(
+            abi.encodeWithSelector(FeeToStockTreasury.InsufficientOutput.selector, 96_990_000, 97_000_000)
+        );
+        treasury.buy(0);
+
+        router.setRate(9_700);
+        treasury.buy(0);
+        assertEq(treasury.stockBalance(), 97e6);
+    }
+
+    function test_callerCanDemandMoreThanTheFloor() public {
+        _deposit(100e6);
+        router.setRate(9_900);
+        vm.expectRevert(
+            abi.encodeWithSelector(FeeToStockTreasury.InsufficientOutput.selector, 99_000_000, 99_500_000)
+        );
+        treasury.buy(99_500_000);
+    }
+
+    function test_maliciousRouterCannotTakeMoneyForNothing() public {
+        _deposit(100e6);
+        router.setRate(0);
+        vm.expectRevert();
+        treasury.buy(0);
+        assertEq(treasury.pendingInput(), 100e6);
+    }
+
+    function test_partialPullIsRecordedAsSpent() public {
+        _deposit(100e6);
+        router.setPull(5_000);
+        treasury.buy(0);
+        assertEq(treasury.totalInputSpent(), 50e6);
+        assertEq(treasury.pendingInput(), 50e6);
+    }
+
+    function test_reentrancyIsBlocked() public {
+        _deposit(100e6);
+        router.setReenter(abi.encodeCall(FeeToStockTreasury.buy, (0)));
+        treasury.buy(0);
+        assertFalse(router.reentrySucceeded());
+        assertEq(router.reentryError(), ReentrancyGuard.ReentrancyGuardReentrantCall.selector);
+    }
+
+    function test_depositAndBuyIncludesEarlierPending() public {
+        _deposit(10e6);
+        vm.prank(alice);
+        uint256 out = treasury.depositAndBuy(5e6, 15e6);
+        assertEq(out, 15e6);
+    }
+
+    function test_floorFollowsAveragePrice() public {
+        pool.setTick(6932); // 1.0001^6932 ~= 2
+        uint256 quote = treasury.twapQuote(1e6);
+        // usdc was deployed first or second; either way the quote is 2x or 0.5x.
+        if (address(usdc) < address(stock)) assertApproxEqRel(quote, 2e6, 1e15);
+        else assertApproxEqRel(quote, 5e5, 1e15);
+    }
+
+    function test_negativeTickQuote() public {
+        pool.setTick(-2390);
+        uint256 quote = treasury.twapQuote(100e6);
+        uint256 expected = address(usdc) < address(stock) ? 78_744_000 : 126_994_000;
+        assertApproxEqRel(quote, expected, 1e15);
+    }
 }
