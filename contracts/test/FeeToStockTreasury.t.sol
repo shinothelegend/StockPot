@@ -88,4 +88,33 @@ contract FeeToStockTreasuryTest is Test {
         vm.expectRevert(FeeToStockTreasury.InvalidPool.selector);
         new FeeToStockTreasury(c);
     }
+
+    // ---- deposit ----
+
+    function test_depositRecordsAndEmits() public {
+        vm.expectEmit(true, false, false, true, address(treasury));
+        emit FeeToStockTreasury.FeeDeposited(alice, 100e6, 100e6, block.timestamp);
+        _deposit(100e6);
+        assertEq(treasury.pendingInput(), 100e6);
+        assertEq(treasury.totalDeposited(), 100e6);
+    }
+
+    function test_depositZeroReverts() public {
+        vm.expectRevert(FeeToStockTreasury.ZeroAmount.selector);
+        _deposit(0);
+    }
+
+    function test_feeOnTransferDepositRecordsWhatArrived() public {
+        MockFeeOnTransferERC20 fot = new MockFeeOnTransferERC20();
+        MockPool p = new MockPool(address(fot), address(stock));
+        factory.setPool(address(p));
+        FeeToStockTreasury t = new FeeToStockTreasury(_config(address(fot), address(p)));
+        fot.mint(alice, 1_000);
+        vm.startPrank(alice);
+        fot.approve(address(t), 1_000);
+        t.deposit(1_000);
+        vm.stopPrank();
+        assertEq(t.totalDeposited(), 990);
+        assertEq(t.pendingInput(), 990);
+    }
 }
