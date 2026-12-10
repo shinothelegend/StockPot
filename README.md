@@ -61,3 +61,36 @@ Listed in [Aero's security documentation](https://app.aero.xyz/docs/security/):
 | CLFactory | `0x9CB220581b91b0C83223012FE69688b92aD07a76` |
 | SwapRouter | `0x9Ee35Bf1bd69a03c6F0393582030fCe8Bb93D418` |
 | Metaquoter | `0x1dDfeC5058180C207F55BB77D95AcDd0d8227868` |
+
+## Why `buy()` has a price floor
+
+`buy()` can be called by anyone. That is deliberate, but a caller also chooses `minOut`, so a contract that only
+enforced `minOut` could be drained: push the pool price up, call `buy(0)`, sell into the treasury's order.
+
+The treasury therefore computes its own floor from the pool's 15-minute average price (TWAP) and rejects any buy
+that returns less than that, minus a tolerance fixed at deployment (3% by default, covering the pool fee, price
+impact and normal movement). `test_fork_priceManipulationCannotDrainPending` runs the attack against the real pool.
+
+Consequences to know:
+
+* The most a manipulator can extract from one buy is bounded by the tolerance.
+* After a sharp move in the stock, buys can revert for up to 15 minutes. Nothing is lost; try again later.
+* A pending balance so large that its own price impact exceeds the tolerance cannot be bought in one transaction.
+  The spender can withdraw part of it and deposit it back in pieces.
+
+## Gas: set a limit on anything that swaps
+
+Aerodrome's dynamic fee hook reverts with `IG` unless at least 250,000 gas remains when it records a price
+observation. A gas estimate taken just before one is due comes out too low and the swap fails. The app sends `buy` and
+`depositAndBuy` with a 1,500,000 gas limit (unused gas is not charged). If you call them from a script or another
+contract, or from Basescan, leave the same headroom.
+
+## What was tested
+
+* 27 unit tests, including a router that tries to take the money without delivering, and reentrancy.
+* 4 Base mainnet fork tests: a real buy, permissionless buy and withdrawal, the price manipulation attack, and a
+  router payment.
+* On a local fork, through the browser with a test wallet: deposit-and-buy, deploying a treasury and router from the
+  Create page, and the dashboard on desktop and phone widths.
+
+Not yet exercised on live mainnet: no contracts have been deployed.
