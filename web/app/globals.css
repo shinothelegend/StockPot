@@ -107,3 +107,236 @@ a {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
+
+/* Every amount: monospaced and tabular, so columns line up and values keep their width as they tick. */
+.num {
+  font-family: var(--font-num), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.copper {
+  color: var(--copper);
+}
+.muted {
+  color: var(--ink-3);
+}
+.small {
+  font-size: 13px;
+}
+
+/* ---- Frame ---- */
+
+.wrap {
+  width: min(1120px, 100% - 32px);
+  margin-inline: auto;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding-block: 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.nav {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: var(--r-control);
+  text-decoration: none;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.nav a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--rim-soft);
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .top .wallet {
+    margin-left: auto;
+  }
+}
+main {
+  min-height: 70vh;
+  padding-block: 8px 64px;
+}
+.foot {
+  border-top: 1px solid var(--rim);
+  padding-block: 24px 40px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.foot p {
+  max-width: 76ch;
+}
+
+/* ---- Building blocks ---- */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--rim);
+  border-radius: var(--r-panel);
+  padding: 20px;
+  min-width: 0;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.between {
+  justify-content: space-between;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  background: var(--ink);
+  color: var(--on-ink);
+  font: 600 14px/1 var(--font-body), sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 120ms var(--ease),
+    opacity 120ms var(--ease);
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  .btn:hover:not(:disabled) {
+    opacity: 0.88;
+  }
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rim-strong);
+}
+.btn.copper-btn {
+  background: var(--copper);
+  color: var(--surface);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.field > label,
+.field > .label {
+  font-weight: 600;
+  font-size: 14px;
+}
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--rim-strong);
+  border-radius: var(--r-control);
+  background: var(--sunken);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.input::placeholder {
+  color: var(--ink-3);
+}
+.input[aria-invalid="true"] {
+  border-color: var(--bad);
+}
+.hint {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.error {
+  font-size: 13px;
+  color: var(--bad);
+}
+
+.note {
+  border-radius: var(--r-control);
+  padding: 10px 14px;
+  background: var(--rim-soft);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.note.warn {
+  background: var(--warn-wash);
+  color: var(--warn);
+}
+.note.bad {
+  background: var(--bad-wash);
+  color: var(--bad);
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--rim);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tag.paused {
+  background: var(--warn-wash);
+  color: var(--warn);
+  border-color: transparent;
+}
+
+.stock-icon {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  outline: 1px solid rgba(0, 0, 0, 0.1);
+  outline-offset: -1px;
+  flex: none;
+}
+
+.skeleton {
+  background: var(--rim-soft);
+  border-radius: var(--r-control);
+  min-height: 24px;
+}
