@@ -418,3 +418,139 @@ main {
     border-block: 1px solid var(--rim);
   }
 }
+
+/* ---- Books: do the events add up to the balances? ---- */
+
+.books {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: baseline;
+  padding: 12px 4px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.books strong {
+  color: var(--ink);
+}
+.books .ok {
+  color: var(--good);
+  font-weight: 600;
+}
+
+/* ---- Ledger ---- */
+
+.below {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .below {
+    grid-template-columns: 1fr;
+  }
+}
+.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.ledger th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  padding: 0 8px 8px;
+  border-bottom: 1px solid var(--rim);
+}
+.ledger td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--rim-soft);
+  vertical-align: top;
+}
+.ledger .right {
+  text-align: right;
+}
+.ledger tr.buy {
+  background: var(--copper-wash);
+}
+.ledger tr.fresh td {
+  animation: land 2.4s var(--ease);
+}
+@keyframes land {
+  from {
+    background: var(--warn-wash);
+  }
+  to {
+    background: transparent;
+  }
+}
+.ledger .what {
+  font-weight: 600;
+}
+.ledger .sub {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+@media (max-width: 640px) {
+  .ledger thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ledger,
+  .ledger tbody,
+  .ledger tr,
+  .ledger td {
+    display: block;
+  }
+  .ledger tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--rim-soft);
+  }
+  .ledger td {
+    padding: 0;
+    border: 0;
+  }
+  .ledger td.what-cell {
+    order: 1;
+  }
+  .ledger td.amount-cell {
+    order: 2;
+    text-align: right;
+  }
+  .ledger td.when-cell {
+    order: 3;
+  }
+  .ledger td.proof-cell {
+    order: 4;
+    text-align: right;
+  }
+  .ledger td.who-cell {
+    order: 5;
+    grid-column: 1 / -1;
+  }
+  .ledger td[data-label]::before {
+    content: attr(data-label) " ";
+    color: var(--ink-3);
+    font-family: var(--font-body), sans-serif;
+  }
+}
+
+/* A hit area at least 44px tall around small inline links. */
+.proof {
+  position: relative;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.proof::after {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
+}
