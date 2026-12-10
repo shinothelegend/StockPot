@@ -125,3 +125,14 @@ within days. Each contract keeps a list of the block numbers in which it emitted
 (`activityCount`, `activityBlocks`). The dashboard reads that list and calls `getLogs` for just those blocks. Events
 remain the only record of what happened. Anyone can ignore the list and scan from `startBlock` in
 `deployment.json` to get the same result.
+
+## Tokenized Stocks API
+
+`GET https://api.coinbase.com/v1/tokenized-stocks`, no key. The app reads it in `web/app/api/stocks/route.ts`
+(the API sends no CORS headers) and takes **every stock address from it**.
+
+* **Pagination:** the route follows `next_page_token` until it is absent.
+* **`nav_price`:** only 13 of 498 tokens had one when checked. A missing or zero value is shown as "—", never as a
+  price. It is a reference value, not a quote, and its feed stops updating outside market hours. Buys never use it.
+* **`multiplier`:** shares per token. It is displayed beside holdings; USD value is token balance × `nav_price`, which
+  the API describes as the reference value of the token.
