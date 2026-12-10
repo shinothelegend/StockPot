@@ -81,3 +81,23 @@ If a buy fails:
 | Reverts with `IG` | Gas limit too low for the pool's fee hook | Use the app, or set the gas limit to 1,500,000 |
 | Reverts just after a big price move | The contract's 15-minute average price floor | Wait about 15 minutes and retry |
 | Dashboard slow or erroring | Public RPC rate limit | Set `NEXT_PUBLIC_RPC_URL` to a dedicated one |
+
+## 5. Host the app
+
+- [ ] Import the GitHub repository into Vercel with **Root Directory** set to `web`.
+- [ ] Add `NEXT_PUBLIC_RPC_URL` and `NEXT_PUBLIC_BUILDER_CODE` (`NEXT_PUBLIC_ONCHAINKIT_API_KEY` is optional).
+      These reach the browser, so use an RPC key that is restricted to your domain.
+- [ ] Open the live URL on your phone.
+
+## 6. Record, post, submit
+
+Follow the [submission kit](SUBMISSION.md): video script, X post draft and form answers.
+
+- [ ] Video recorded and public
+- [ ] Posted on X, tagging @buildonbase
+- [ ] Form submitted, and the confirmation screen saved
+
+## If time runs short
+
+Do these in this order and skip the rest: deploy and verify, one deposit-and-buy, video of the local app against
+mainnet, X post, form. Hosting is the first thing to drop.
