@@ -1,0 +1,23 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+solc = "0.8.28"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+# Tokenized stocks are B20 native precompiles. Fork tests only see them with Base's hardfork rules.
+network = "base"
+hardfork = "base:Denim"
+fs_permissions = [{ access = "read-write", path = "../web/deployment.json" }]
+
+[rpc_endpoints]
+base = "${BASE_RPC_URL}"
+
+[fuzz]
+runs = 512
+
+[lint]
+lint_on_build = false
