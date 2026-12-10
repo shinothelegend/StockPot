@@ -25,3 +25,59 @@ Everything that spends money, signs a transaction, creates an account or publish
 - [ ] Foundry 1.9 or newer on your PATH. On Windows it is usually in `%USERPROFILE%\.foundry\bin`.
 - [ ] Decide the track (see [the submission kit](SUBMISSION.md#track)).
 - [ ] Decide who the **owner** and **spender** of the treasury are. The owner controls the funds.
+
+## 2. Deploy the treasury and router
+
+Copy `web/.env.example` to `web/.env.local` and fill in the RPC URL and Builder Code **before** deploying. Then:
+
+```powershell
+cd web
+```
+
+```powershell
+npm install
+```
+
+```powershell
+npm run dev
+```
+
+Open <http://localhost:3000/configure>, connect, name the community, pick the stock (NVDAc, METAc and SPCXc had deep
+pools), tick **Also create a fee router**, and create. Save the JSON it shows as `web/deployment.json`.
+
+- [ ] Treasury address recorded
+- [ ] Router address recorded
+- [ ] `web/deployment.json` saved, committed and pushed
+
+## 3. Verify the source on Basescan
+
+From the `contracts` folder, with your addresses and key:
+
+```powershell
+forge verify-contract TREASURY_ADDRESS src/FeeToStockTreasury.sol:FeeToStockTreasury --chain base --rpc-url https://mainnet.base.org --guess-constructor-args --etherscan-api-key YOUR_KEY --watch
+```
+
+```powershell
+forge verify-contract ROUTER_ADDRESS src/FeeRouter.sol:FeeRouter --chain base --rpc-url https://mainnet.base.org --guess-constructor-args --etherscan-api-key YOUR_KEY --watch
+```
+
+- [ ] Both show a green check and readable source on Basescan
+
+## 4. Seed real activity
+
+On the Deposit page unless noted. Start small: the contracts are not audited.
+
+- [ ] Deposit and buy 3 USDC (first real buy).
+- [ ] Pay 20 USDC through the router (1 USDC reaches the treasury at 5%).
+- [ ] On the dashboard, press **Buy** (second real buy, and shows that anyone can trigger it).
+- [ ] Deposit 2 USDC only, and leave it waiting so the demo has a pending balance.
+- [ ] Open one transaction on Basescan: the input data should end with `8021` repeated. That is the Builder Code.
+- [ ] The dashboard says **Books balance**.
+
+If a buy fails:
+
+| What you see | Why | What to do |
+| --- | --- | --- |
+| Reverts with `IG` | Gas limit too low for the pool's fee hook | Use the app, or set the gas limit to 1,500,000 |
+| Reverts just after a big price move | The contract's 15-minute average price floor | Wait about 15 minutes and retry |
+| Dashboard slow or erroring | Public RPC rate limit | Set `NEXT_PUBLIC_RPC_URL` to a dedicated one |
