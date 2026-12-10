@@ -207,4 +207,29 @@ contract FeeToStockTreasuryTest is Test {
         uint256 expected = address(usdc) < address(stock) ? 78_744_000 : 126_994_000;
         assertApproxEqRel(quote, expected, 1e15);
     }
+
+    // ---- withdraw ----
+
+    function test_onlySpenderWithdraws() public {
+        _deposit(100e6);
+        vm.prank(owner);
+        vm.expectRevert(FeeToStockTreasury.NotSpender.selector);
+        treasury.withdraw(address(usdc), owner, 1e6);
+
+        vm.prank(spender);
+        treasury.withdraw(address(usdc), bob, 40e6);
+        assertEq(usdc.balanceOf(bob), 40e6);
+
+        treasury.buy(0);
+        vm.prank(spender);
+        treasury.withdraw(address(stock), bob, 60e6);
+        assertEq(stock.balanceOf(bob), 60e6);
+    }
+
+    function test_withdrawRejectsOtherTokens() public {
+        MockERC20 other = new MockERC20("X", 18);
+        vm.prank(spender);
+        vm.expectRevert(FeeToStockTreasury.UnsupportedToken.selector);
+        treasury.withdraw(address(other), bob, 1);
+    }
 }
