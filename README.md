@@ -136,3 +136,50 @@ remain the only record of what happened. Anyone can ignore the list and scan fro
   price. It is a reference value, not a quote, and its feed stops updating outside market hours. Buys never use it.
 * **`multiplier`:** shares per token. It is displayed beside holdings; USD value is token balance × `nav_price`, which
   the API describes as the reference value of the token.
+
+## Run it
+
+Needs Node 20+ and [Foundry](https://getfoundry.sh) 1.9 or newer (older versions cannot run B20 tokens).
+
+```bash
+git clone --recurse-submodules https://github.com/shinothelegend/StockPot
+cd StockPot
+
+cd contracts
+forge test                 # unit tests plus Base mainnet fork tests
+
+cd ../web
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+## Deploy
+
+```bash
+cd contracts
+cp .env.example .env                                     # fill it in
+cast wallet import stockpot-deployer --interactive       # paste the key into the prompt, never into a file
+forge script script/Deploy.s.sol --rpc-url base --account stockpot-deployer --broadcast --verify
+```
+
+Deployment costs well under 0.001 ETH of gas. It writes `web/deployment.json`. You can also create a treasury from
+the app's **Create** page with a browser wallet, which needs no private key on disk.
+
+### Environment variables
+
+| Variable | Where | Purpose |
+| --- | --- | --- |
+| `BASE_RPC_URL` | contracts | RPC for tests and deployment |
+| `ETHERSCAN_API_KEY` | contracts | Source verification on Basescan |
+| `TREASURY_NAME`, `STOCK_TOKEN` | contracts | What to deploy |
+| `OWNER`, `SPENDER`, `INPUT_TOKEN`, `TICK_SPACING`, `MAX_DEVIATION_BPS`, `TWAP_WINDOW` | contracts | Optional |
+| `ROUTER_BPS`, `ROUTER_DESTINATION` | contracts | Also deploy a FeeRouter |
+| `NEXT_PUBLIC_RPC_URL` | web | Base RPC; use a dedicated one for a live demo |
+| `NEXT_PUBLIC_BUILDER_CODE` | web | Attributes app transactions to your Builder Code |
+| `NEXT_PUBLIC_ONCHAINKIT_API_KEY` | web | Optional |
+
+## Eligibility
+
+Coinbase Tokenized Stocks are available only to eligible persons in jurisdictions outside the United States. Nothing
+in this repository is investment advice.
