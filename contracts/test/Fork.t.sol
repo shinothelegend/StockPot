@@ -57,4 +57,54 @@ contract ForkTest is Test {
         assertEq(treasury.totalInputSpent(), 100e6);
         console2.log("100 USDC bought NVDAc (8 decimals):", out);
     }
+
+    function test_fork_permissionlessBuyAndWithdraw() public {
+        vm.prank(alice);
+        treasury.deposit(250e6);
+        vm.prank(attacker);
+        uint256 out = treasury.buy(0);
+
+        vm.prank(spender);
+        treasury.withdraw(NVDAC, spender, out);
+        assertEq(IERC20(NVDAC).balanceOf(spender), out);
+    }
+
+    function test_fork_priceManipulationCannotDrainPending() public {
+        vm.prank(alice);
+        treasury.deposit(1_000e6);
+
+        // Attacker pushes the price up with a very large buy, then triggers the treasury's buy.
+        uint256 whale = 20_000_000e6;
+        deal(USDC, attacker, whale);
+        vm.startPrank(attacker);
+        IERC20(USDC).approve(CL_ROUTER, whale);
+        ICLSwapRouter(CL_ROUTER).exactInputSingle(
+            ICLSwapRouter.ExactInputSingleParams({
+                tokenIn: USDC,
+                tokenOut: NVDAC,
+                tickSpacing: SPACING,
+                recipient: attacker,
+                deadline: block.timestamp,
+                amountIn: whale,
+                amountOutMinimum: 0,
+                sqrtPriceLimitX96: 0
+            })
+        );
+        vm.expectRevert();
+        treasury.buy(0);
+        vm.stopPrank();
+
+        assertEq(treasury.pendingInput(), 1_000e6);
+    }
+
+    function test_fork_routerSkimsIntoTreasury() public {
+        FeeRouter router = new FeeRouter(address(treasury), makeAddr("community"), 500, owner);
+        vm.startPrank(alice);
+        IERC20(USDC).approve(address(router), 1_000e6);
+        router.route(1_000e6);
+        vm.stopPrank();
+
+        assertEq(treasury.pendingInput(), 50e6);
+        assertGt(treasury.buy(0), 0);
+    }
 }
