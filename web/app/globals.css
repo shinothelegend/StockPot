@@ -340,3 +340,81 @@ main {
   border-radius: var(--r-control);
   min-height: 24px;
 }
+
+/* ---- The pot: fees on the left, stock on the right ---- */
+
+.pot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.62fr) minmax(0, 1fr);
+  border: 1px solid var(--rim);
+  border-radius: var(--r-panel);
+  background: var(--surface);
+  overflow: hidden;
+}
+.pot > section {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.pot .out {
+  background: var(--copper-wash);
+}
+.pot .simmer {
+  background: var(--sunken);
+  border-inline: 1px solid var(--rim);
+  justify-content: space-between;
+}
+.pot h2 {
+  font-size: 16px;
+}
+.big {
+  font-size: clamp(30px, 4.2vw, 44px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.mid {
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.unit {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-3);
+  letter-spacing: 0;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+.facts {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 13px;
+}
+.facts dt {
+  color: var(--ink-3);
+}
+.facts dd {
+  margin: 0;
+  text-align: right;
+}
+.pot .facts {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--rim);
+}
+@media (max-width: 860px) {
+  .pot {
+    grid-template-columns: 1fr;
+  }
+  .pot .simmer {
+    border-inline: 0;
+    border-block: 1px solid var(--rim);
+  }
+}
