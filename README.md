@@ -26,3 +26,38 @@ Stocks Maxxing Season. Track: **Programmable Stock Markets**. Also fits **Meme a
 | `contracts/test/` | Unit tests against mocks and fork tests against Base mainnet |
 | `web/` | Next.js dashboard, deposit flow and treasury setup |
 | `web/deployment.json` | The addresses and start block the dashboard shows by default |
+
+## Which stocks can be bought (checked 10 December 2026)
+
+Tokenized stock liquidity on Aerodrome is in its **concentrated liquidity** pools, not the classic vAMM pools.
+
+* The classic factory (`0x420DD381b31aEf6683db6B902084cB0FFECe40Da`) has USDC pools for only NVDAc, SPCXc and
+  AAPLc, and they are effectively empty: the NVDAc one held 0.0057 USDC. A buy routed there would lose almost the
+  whole amount. **Stockpot does not use them.**
+* The concentrated liquidity factory (`0x9CB220581b91b0C83223012FE69688b92aD07a76`) had 95 USDC pools covering 86
+  stocks, 39 of them holding more than 10,000 USDC, all at tick spacing 10 among the largest.
+
+Largest by USDC held in the pool at the time of checking:
+
+| Stock | USDC in pool | Pool |
+| --- | ---: | --- |
+| SPCXc | 499,875 | `0x880dB7Dda4407D99508574E680d067D1164B3cFE` |
+| METAc | 459,517 | `0xd072410fa13D242e1d53721Bcf7AF02e3455DC96` |
+| AMZNc | 431,377 | `0x532e0F46d1e528507FC9454d5847C231f23bDDf6` |
+| GOOGLc | 331,089 | `0x16c70F04C3080a127486Cdf5a4C33c066bBF47C3` |
+| SNDKc | 315,000 | `0x2836e062a3fe75943a7F4A552E2365b98E414E75` |
+| NVDAc | 192,962 | `0xF668e21993f0ACd7ab00BB1cFbAeD0df28A3C8EC` |
+
+On a Base mainnet fork, 100 USDC bought 0.78991969 NVDAc (about $126.60 a share).
+
+The setup page repeats this check live and only offers stocks that have a pool.
+
+### Contracts used
+
+Listed in [Aero's security documentation](https://app.aero.xyz/docs/security/):
+
+| Contract | Address |
+| --- | --- |
+| CLFactory | `0x9CB220581b91b0C83223012FE69688b92aD07a76` |
+| SwapRouter | `0x9Ee35Bf1bd69a03c6F0393582030fCe8Bb93D418` |
+| Metaquoter | `0x1dDfeC5058180C207F55BB77D95AcDd0d8227868` |
