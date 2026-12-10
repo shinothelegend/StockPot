@@ -1,0 +1,109 @@
+/*
+  Stockpot. A fee pot that turns into stock.
+  Cool enamel and cobalt ink, like an enamelled stockpot. Copper is reserved for one thing: stock bought.
+  Depth is borders and tonal steps only. Spacing on a 4px grid.
+*/
+
+:root {
+  --enamel: #eef1f1;
+  --surface: #ffffff;
+  --sunken: #f6f8f8;
+  --ink: #14233d;
+  --ink-2: #45546e;
+  --ink-3: #5f6c83;
+  --rim: rgba(20, 35, 61, 0.14);
+  --rim-soft: rgba(20, 35, 61, 0.08);
+  --rim-strong: rgba(20, 35, 61, 0.44);
+  --copper: #9c4a17;
+  --copper-wash: #fbeee4;
+  --good: #1c6b4a;
+  --warn: #8a5a00;
+  --warn-wash: #fdf3d7;
+  --bad: #a3261f;
+  --bad-wash: #fbe9e7;
+  --on-ink: #ffffff;
+
+  --r-control: 8px;
+  --r-panel: 14px;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --enamel: #0e1726;
+    --surface: #152033;
+    --sunken: #111b2c;
+    --ink: #e8edf5;
+    --ink-2: #b4bfd1;
+    --ink-3: #8f9bb1;
+    --rim: rgba(232, 237, 245, 0.13);
+    --rim-soft: rgba(232, 237, 245, 0.07);
+    --rim-strong: rgba(232, 237, 245, 0.42);
+    --copper: #f0a574;
+    --copper-wash: #33241f;
+    --good: #7fd1aa;
+    --warn: #f0c566;
+    --warn-wash: #2e2819;
+    --bad: #ff9d94;
+    --bad-wash: #36201f;
+    --on-ink: #0e1726;
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--enamel);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-weight: 700;
+  line-height: 1.12;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(28px, 4.5vw, 40px);
+  letter-spacing: -0.022em;
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: -0.012em;
+}
+h3 {
+  font-size: 16px;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rim-strong);
+}
+@media (hover: hover) {
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
