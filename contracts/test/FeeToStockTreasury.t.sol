@@ -232,4 +232,67 @@ contract FeeToStockTreasuryTest is Test {
         vm.expectRevert(FeeToStockTreasury.UnsupportedToken.selector);
         treasury.withdraw(address(other), bob, 1);
     }
+
+    // ---- admin ----
+
+    function test_pauseStopsDepositsAndBuysButNotWithdrawals() public {
+        _deposit(100e6);
+        vm.prank(owner);
+        treasury.pause();
+
+        vm.expectRevert(Pausable.EnforcedPause.selector);
+        _deposit(1e6);
+        vm.expectRevert(Pausable.EnforcedPause.selector);
+        treasury.buy(0);
+
+        vm.prank(spender);
+        treasury.withdraw(address(usdc), spender, 100e6);
+
+        vm.prank(owner);
+        vm.expectRevert(FeeToStockTreasury.UnpauseBeforeRenouncing.selector);
+        treasury.renounceOwnership();
+    }
+
+    function test_onlyOwnerAdministers() public {
+        vm.startPrank(bob);
+        bytes memory notOwner = abi.encodeWithSelector(Ownable.OwnableUnauthorizedAccount.selector, bob);
+        vm.expectRevert(notOwner);
+        treasury.pause();
+        vm.expectRevert(notOwner);
+        treasury.setSpender(bob);
+        vm.expectRevert(notOwner);
+        treasury.setSwapRouter(address(router));
+        vm.expectRevert(notOwner);
+        treasury.rescueToken(address(1), bob, 1);
+        vm.stopPrank();
+    }
+
+    function test_ownershipIsTwoStep() public {
+        vm.prank(owner);
+        treasury.transferOwnership(bob);
+        assertEq(treasury.owner(), owner);
+        vm.prank(bob);
+        treasury.acceptOwnership();
+        assertEq(treasury.owner(), bob);
+    }
+
+    function test_rescueOnlyUnrelatedTokens() public {
+        MockERC20 other = new MockERC20("X", 18);
+        other.mint(address(treasury), 5);
+        vm.startPrank(owner);
+        treasury.rescueToken(address(other), bob, 5);
+        vm.expectRevert(FeeToStockTreasury.ProtectedToken.selector);
+        treasury.rescueToken(address(usdc), bob, 1);
+        vm.expectRevert(FeeToStockTreasury.ProtectedToken.selector);
+        treasury.rescueToken(address(stock), bob, 1);
+        vm.stopPrank();
+        assertEq(other.balanceOf(bob), 5);
+    }
+
+    function test_rejectsEth() public {
+        vm.deal(alice, 1 ether);
+        vm.prank(alice);
+        (bool ok,) = address(treasury).call{value: 1}("");
+        assertFalse(ok);
+    }
 }
