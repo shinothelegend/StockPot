@@ -295,4 +295,21 @@ contract FeeToStockTreasuryTest is Test {
         (bool ok,) = address(treasury).call{value: 1}("");
         assertFalse(ok);
     }
+
+    // ---- activity index ----
+
+    function test_activityBlocksAreDistinctAndPaged() public {
+        vm.roll(100);
+        _deposit(1e6);
+        _deposit(1e6);
+        vm.roll(200);
+        treasury.buy(0);
+        assertEq(treasury.activityCount(), 3);
+        uint64[] memory page = treasury.activityBlocks(1, 10);
+        assertEq(page.length, 2);
+        assertEq(page[0], 100);
+        assertEq(page[1], 200);
+        assertEq(treasury.activityBlocks(3, 10).length, 0);
+        assertEq(treasury.activityBlocks(0, type(uint256).max).length, 3);
+    }
 }
