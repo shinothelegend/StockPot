@@ -40,6 +40,7 @@ export function PotFlow({ treasury, stock }: { treasury: Treasury; stock?: Stock
       </section>
 
       <section className="simmer" aria-labelledby="pending-title">
+        <span className="flow" aria-hidden="true" />
         <div className="stack">
           <h2 id="pending-title">Waiting to buy</h2>
           <Amount
@@ -54,6 +55,7 @@ export function PotFlow({ treasury, stock }: { treasury: Treasury; stock?: Stock
       </section>
 
       <section className="out" aria-labelledby="held-title">
+        <span className="flow" aria-hidden="true" style={{ animationDelay: "1.4s" }} />
         <div className="row between">
           <h2 id="held-title">Stock held</h2>
           <StockIcon stock={stock} size={32} />
@@ -65,10 +67,14 @@ export function PotFlow({ treasury, stock }: { treasury: Treasury; stock?: Stock
           places={STOCK_PLACES}
           unit={symbol}
         />
-        <p className="mid num">
-          {value === null ? "—" : usd(value)}
-          <span className="unit">{value === null ? "no NAV published" : "at NAV"}</span>
-        </p>
+        {value === null ? (
+          <p className="small muted">No NAV is published for this token, so no dollar value is shown.</p>
+        ) : (
+          <p className="mid num">
+            {usd(value)}
+            <span className="unit">at NAV</span>
+          </p>
+        )}
         <dl className="facts">
           <dt>NAV per {symbol}</dt>
           <dd className="num">{stock?.navPrice ? usd(stock.navPrice) : "—"}</dd>

@@ -13,6 +13,16 @@ const PER_PAGE = 15;
 
 type Row = { what: string; detail?: string; value?: string; who?: string; whoLabel?: string; buy?: boolean };
 
+type Kind = "all" | "FeeDeposited" | "StockPurchased" | "Withdrawn" | "settings";
+const KINDS: { id: Kind; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "FeeDeposited", label: "Fees in" },
+  { id: "StockPurchased", label: "Buys" },
+  { id: "Withdrawn", label: "Withdrawals" },
+  { id: "settings", label: "Settings" },
+];
+const MOVEMENTS = ["FeeDeposited", "StockPurchased", "Withdrawn"];
+
 function describe(item: Activity, treasury: Treasury, stock: Stock | undefined, router: string | null): Row | null {
   const a = item.args;
   const big = (k: string) => a[k] as bigint;
@@ -104,6 +114,7 @@ export function Ledger({
   onRetry: () => void;
 }) {
   const [limit, setLimit] = useState(PER_PAGE);
+  const [kind, setKind] = useState<Kind>("all");
 
   // Rows that appear after the first full load get a brief highlight.
   const seen = useRef<Set<string> | null>(null);
@@ -114,7 +125,9 @@ export function Ledger({
 
   const rows = items.flatMap((item) => {
     const row = describe(item, treasury, stock, router);
-    return row ? [{ item, row }] : [];
+    const wanted =
+      kind === "all" || (kind === "settings" ? !MOVEMENTS.includes(item.name) : item.name === kind);
+    return row && wanted ? [{ item, row }] : [];
   });
 
   return (
@@ -122,6 +135,14 @@ export function Ledger({
       <div className="row between">
         <h2 id="ledger-title">Every movement</h2>
         <span className="small muted">Rebuilt from onchain events</span>
+      </div>
+
+      <div className="chips" role="group" aria-label="Filter the record">
+        {KINDS.map((k) => (
+          <button key={k.id} type="button" aria-pressed={kind === k.id} onClick={() => setKind(k.id)}>
+            {k.label}
+          </button>
+        ))}
       </div>
 
       {error ? (
@@ -178,7 +199,11 @@ export function Ledger({
       </table>
 
       {!complete && !error ? <p className="small muted">Reading events… {progress}</p> : null}
-      {complete && rows.length === 0 ? <p className="muted">No movements yet. Deposit a fee to start the record.</p> : null}
+      {complete && rows.length === 0 ? (
+        <p className="muted">
+          {kind === "all" ? "No movements yet. Deposit a fee to start the record." : "Nothing of this kind yet."}
+        </p>
+      ) : null}
       {rows.length > limit ? (
         <button type="button" className="btn ghost" onClick={() => setLimit((l) => l + PER_PAGE)}>
           Show older entries
