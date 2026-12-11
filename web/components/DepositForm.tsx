@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { erc20Abi, formatUnits, parseUnits } from "viem";
 import { useAccount, usePublicClient, useReadContract } from "wagmi";
@@ -25,7 +27,8 @@ export function DepositForm() {
   const { address: account } = useAccount();
   const client = usePublicClient({ chainId: CHAIN_ID });
 
-  const [mode, setMode] = useState<Mode>("buy");
+  const asked = useSearchParams().get("mode");
+  const [mode, setMode] = useState<Mode>(asked === "deposit" || asked === "route" ? asked : "buy");
   const [text, setText] = useState("");
   const [slippage, setSlippage] = useState(DEFAULT_SLIPPAGE_BPS);
 
@@ -112,7 +115,7 @@ export function DepositForm() {
         <label className="field">
           <span className="label">Amount in {treasury.inputSymbol}</span>
           <input
-            className="input num"
+            className="input huge num"
             inputMode="decimal"
             placeholder="0.00"
             value={text}
@@ -149,7 +152,8 @@ export function DepositForm() {
         />
       </div>
 
-      <div className="panel stack" aria-live="polite">
+      <div className="panel stack aside-sticky" aria-live="polite">
+        <Image className="aside-art" src="/art/pot.png" alt="" width={960} height={760} />
         <h2>Before you sign</h2>
         {mode === "buy" ? (
           quote.data ? (

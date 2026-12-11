@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ConnectWallet } from "@coinbase/onchainkit/wallet";
@@ -176,7 +177,7 @@ export function ConfigureForm() {
           are live. The link below is your public dashboard.
         </p>
         <div>
-          <Link className="btn" href={`/${query}`}>
+          <Link className="btn" href={`/treasury${query}`}>
             Open the dashboard
           </Link>
         </div>
@@ -301,7 +302,8 @@ export function ConfigureForm() {
         )}
       </form>
 
-      <div className="panel stack">
+      <div className="panel stack aside-sticky">
+        <Image className="aside-art" src="/art/pot.png" alt="" width={960} height={760} />
         <h2>What you are setting up</h2>
         <p>
           A contract that holds your community's fees and can only turn them into the stock you pick. Anyone can trigger

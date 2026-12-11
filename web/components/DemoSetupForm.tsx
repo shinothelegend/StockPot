@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { ConnectWallet } from "@coinbase/onchainkit/wallet";
 import { encodeDeployData } from "viem";
@@ -55,12 +57,18 @@ export function DemoSetupForm() {
   }
 
   return (
-    <div className="panel stack" style={{ maxWidth: 640 }}>
+    <div className="form-page">
+    <div className="panel stack">
       <h1>Set up the testnet demo</h1>
       {result ? (
         <>
           <p>Done. Save this as web/deployment.json, and the whole app switches to it.</p>
           <pre className="note num">{result}</pre>
+          <div>
+            <Link className="btn" href="/treasury">
+              Open the treasury <span className="arrow">→</span>
+            </Link>
+          </div>
         </>
       ) : (
         <>
@@ -91,6 +99,17 @@ export function DemoSetupForm() {
           </p>
         </>
       )}
+    </div>
+    <div className="panel stack aside-sticky">
+      <Image className="aside-art" src="/art/pot.png" alt="" width={960} height={760} />
+      <h2>What one transaction makes</h2>
+      <ul className="stack" style={{ margin: 0, paddingLeft: 20, gap: 8 }}>
+        <li>A test dollar anyone can mint, and a test stock</li>
+        <li>A fixed-price exchange between the two</li>
+        <li>Your treasury, with you as owner and spender</li>
+        <li>A fee router that keeps 5% for the pot</li>
+      </ul>
+    </div>
     </div>
   );
 }
