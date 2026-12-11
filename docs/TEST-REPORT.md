@@ -1,5 +1,15 @@
 # Test report, 11 December 2026
 
+## Update: after the fixes and testnet work
+
+* 33 offline tests passed (27 treasury and router, 4 demo market, 2 price maths) and all 4 Base mainnet fork tests
+  passed with the corrected price maths.
+* In a browser against a local copy of Base Sepolia, with a test wallet: demo setup, deposit and buy, pay through
+  router, deposit only, the dashboard **Buy** button and the spender **Withdraw** control all moved funds as expected.
+* Withdraw failed once with "Something went wrong" and worked after a reload. The cause was not found.
+* This replaces the "Not yet checked" items below for those buttons. Smart wallets, Basescan verification and the
+  public testnet itself are still untried.
+
 ## Summary
 
 | Check | Result |

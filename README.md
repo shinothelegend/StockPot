@@ -8,7 +8,21 @@ every stock bought, what is held now and who can spend it, rebuilt entirely from
 
 Stocks Maxxing Season. Track: **Programmable Stock Markets**. Also fits **Meme and Community Economies**.
 
-**Status:** built and tested on a copy of Base; not yet deployed to mainnet; not audited.
+**Status:** running as a **testnet demo on Base Sepolia**. Not deployed to mainnet, not audited.
+
+## Testnet demo
+
+The contest accepts testnet entries. Base Sepolia is used here with stand-ins for the market only:
+
+| Part | On the testnet |
+| --- | --- |
+| `FeeToStockTreasury`, `FeeRouter` | The real contracts, unchanged |
+| USDC and NVDAc | Test tokens `dUSDC` and `dNVDAc`. **They have no value and `dNVDAc` is not a share** |
+| Aerodrome | `DemoExchange`, a fixed-price test exchange (`contracts/src/demo/`) |
+
+Open `/demo` and one transaction creates all of it. The fork tests in `contracts/test/Fork.t.sol` run the same
+treasury against the real USDC, NVDAc and Aerodrome pool on a copy of Base mainnet. `chainId` in
+`web/deployment.json` switches the app between the two.
 
 | Document | What it covers |
 | --- | --- |

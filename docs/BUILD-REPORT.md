@@ -9,6 +9,21 @@
 | Documentation | README, this report, test report, next steps, submission kit |
 | Submission | Not started: needs the deployment, real transactions and a video |
 
+## Update: testnet launch
+
+No mainnet funds are available, so the launch target is Base Sepolia, which the contest rules allow. Added
+`DemoToken`, `DemoExchange` and `DemoSetup` (one transaction), the `/demo` page, and a switch driven by `chainId` in
+`web/deployment.json`. The treasury and router are unchanged.
+
+## Two serious bugs found and fixed on 11 December
+
+| Bug | Effect | Fix |
+| --- | --- | --- |
+| A constant in `TickMath.sol` had two digits missing | At any odd price tick the treasury's price floor was wrong by about 65,000 times: no protection, or every buy rejected | Constant corrected; every constant checked mathematically; new tests, including a fork test that compares the floor with what the real pool pays |
+| The app's success handler ran on every redraw | After any transaction the page looped, flooded the RPC and could freeze | The handler now runs once per transaction |
+
+Both were in the first version pushed to GitHub. Nothing had been deployed, so no funds were exposed.
+
 ## What was built
 
 | Part | Contents |
