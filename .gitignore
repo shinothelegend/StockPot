@@ -8,3 +8,6 @@ broadcast/
 .env*.local
 *.tsbuildinfo
 next-env.d.ts
+
+# Agent skills and their reference library (third-party images; never publish them)
+.agents/
