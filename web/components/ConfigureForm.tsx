@@ -310,9 +310,7 @@ export function ConfigureForm() {
           the buy; only the spender can take anything out.
         </p>
         <p>The stock and the input token cannot be changed later.</p>
-        <p className="small muted">
-          Use a browser wallet such as MetaMask or Rabby for this step. Smart wallets cannot send contract deployments.
-        </p>
+        <p className="muted">Deploy with MetaMask or Rabby. Smart wallets cannot.</p>
       </div>
     </div>
   );

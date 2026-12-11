@@ -16,20 +16,20 @@ export function BuyControl({ treasury, stock }: { treasury: Treasury; stock?: St
 
   if (treasury.paused) return <p className="note warn">The owner has paused deposits and buys.</p>;
   if (treasury.pending === 0n) {
-    return <p className="small muted">Deposits collect here until someone triggers a buy. Anyone can.</p>;
+    return <p className="muted">Anyone can buy once there is a deposit.</p>;
   }
 
   return (
     <div className="stack">
       {quote.data ? (
-        <p className="small muted">
+        <p className="muted">
           Buys about <span className="num">{amount(quote.data.expectedOut, stock?.decimals ?? 8, STOCK_PLACES)}</span>{" "}
-          {symbol} now. Anyone can trigger it.
+          {symbol} now.
         </p>
       ) : quote.error ? (
-        <p className="small error">Could not get a quote. The pool may not be able to fill this size.</p>
+        <p className="error">Could not get a quote. The pool may not be able to fill this size.</p>
       ) : (
-        <p className="small muted">Getting a quote…</p>
+        <p className="muted">Getting a quote…</p>
       )}
       {quote.data?.blocked ? (
         <p className="note warn">

@@ -4,8 +4,11 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import "@coinbase/onchainkit/styles.css";
 import "./globals.css";
+import { Aurora } from "@/components/Aurora";
 import { Header } from "@/components/Header";
+import { PageTransition } from "@/components/PageTransition";
 import { IS_DEMO } from "@/lib/config";
+import { THEME_SCRIPT } from "@/lib/theme";
 import { Providers } from "./providers";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
@@ -21,9 +24,14 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${numbers.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${numbers.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <Providers>
+          <Aurora />
+          <PageTransition />
           {IS_DEMO ? (
             <p className="demo-strip">
               <span className="wrap" style={{ display: "block" }}>

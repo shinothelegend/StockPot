@@ -21,13 +21,11 @@ export function RouterPanel({ router, treasury, items }: { router: Router; treas
         </a>
       </div>
       {!keeps ? <div className="note bad">This router feeds a different treasury.</div> : null}
-      <p className="small muted">
-        Payments sent through the router are split in the same transaction. {percent(router.basisPoints)} is deposited
-        here and {percent(10_000 - router.basisPoints)} goes to{" "}
+      <p className="muted">
+        The rest, {percent(10_000 - router.basisPoints)}, goes to{" "}
         <a className="proof num" href={`${EXPLORER}/address/${router.destination}`} target="_blank" rel="noreferrer">
           {short(router.destination)}
         </a>
-        .
       </p>
       <dl className="facts">
         <dt>Routed all time</dt>
@@ -82,7 +80,7 @@ export function RouterPanel({ router, treasury, items }: { router: Router; treas
           </tbody>
         </table>
       ) : (
-        <p className="small muted">No payments routed yet.</p>
+        <p className="muted">No payments routed yet.</p>
       )}
     </section>
   );

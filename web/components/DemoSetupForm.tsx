@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ConnectWallet } from "@coinbase/onchainkit/wallet";
 import { encodeDeployData } from "viem";
 import { useAccount, usePublicClient, useSwitchChain, useWalletClient } from "wagmi";
-import { CHAIN_ID, EXPLORER, IS_DEMO, MARKET } from "@/lib/config";
+import { CHAIN_ID, IS_DEMO, MARKET } from "@/lib/config";
 import { demoSetupAbi, demoSetupBytecode } from "@/lib/contracts";
 
 /** Testnet demo: one transaction creates the test tokens and exchange, the treasury and the fee router. */
@@ -76,10 +76,7 @@ export function DemoSetupForm() {
             One transaction on Base Sepolia creates test USDC, a test stock, a fixed-price test exchange, your treasury
             and a 5% fee router. Your wallet becomes owner and spender, and receives 1,000 test USDC.
           </p>
-          <p className="small muted">
-            You need a little free Base Sepolia ETH for gas. Use MetaMask or Rabby; smart wallets cannot send
-            deployments.
-          </p>
+          <p className="muted">Needs free Base Sepolia ETH and MetaMask or Rabby.</p>
           {MARKET ? <p className="note warn">This site already has a demo. Creating again makes a second one.</p> : null}
           <label className="field">
             <span className="label">Community name</span>
@@ -94,9 +91,6 @@ export function DemoSetupForm() {
           ) : (
             <ConnectWallet disconnectedLabel="Connect wallet to set up" />
           )}
-          <p className="small muted">
-            Test tokens have no value. Explorer: <a className="proof" href={EXPLORER}>{EXPLORER.slice(8)}</a>
-          </p>
         </>
       )}
     </div>

@@ -28,7 +28,6 @@ export function PotFlow({ treasury, stock }: { treasury: Treasury; stock?: Stock
           places={INPUT_PLACES}
           unit={treasury.inputSymbol}
         />
-        <p className="small muted">Everything ever deposited, including fee router cuts.</p>
         <dl className="facts">
           <dt>Spent on stock</dt>
           <dd>

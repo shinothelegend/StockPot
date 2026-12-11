@@ -51,7 +51,6 @@ export function SplitCalculator() {
           <strong className="num">{money(gross - cut)}</strong>
         </div>
       </div>
-      <p className="small muted">A calculator, not a transaction. The router does this split in one step, onchain.</p>
     </div>
   );
 }

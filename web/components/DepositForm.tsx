@@ -199,9 +199,7 @@ export function DepositForm() {
             <dd className="num">{money(value - routerCut)}</dd>
           </dl>
         ) : null}
-        <p className="small muted">
-          Deposits are final: only the spender can take funds out. Your wallet may ask to approve first, then deposit.
-        </p>
+        <p className="muted">Deposits are final. Only the spender can take funds out.</p>
       </div>
     </div>
   );

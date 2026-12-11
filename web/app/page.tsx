@@ -25,10 +25,10 @@ const STEPS = [
 ];
 
 const RECORDS = [
-  { what: "A fee comes in", event: "FeeDeposited", holds: "Amount, who sent it, and when." },
-  { what: "Stock is bought", event: "StockPurchased", holds: "What was spent, what was received, and who pressed the button." },
-  { what: "Something leaves", event: "Withdrawn", holds: "Which token, how much, and where it went." },
-  { what: "The share changes", event: "BasisPointsUpdated", holds: "The old percentage and the new one, for everyone to see." },
+  { what: "A fee comes in", holds: "Amount, who sent it, and when." },
+  { what: "Stock is bought", holds: "What was spent, what was received, and who pressed the button." },
+  { what: "Something leaves", holds: "Which token, how much, and where it went." },
+  { what: "The share changes", holds: "The old percentage and the new one, for everyone to see." },
 ];
 
 export default function Landing() {
@@ -61,19 +61,16 @@ export default function Landing() {
 
         <div className="stage-row">
           <aside className="float-card left stack">
-            <span className="small muted">Example split of 100 USDC</span>
             <div className="splitbar" aria-hidden="true">
               <span className="to-pot" style={{ flexGrow: 5 }} />
               <span className="to-you" style={{ flexGrow: 95 }} />
             </div>
             <p>
-              <strong className="copper">5 to the pot</strong>, 95 to your wallet. You choose the percentage, and
-              it is public.
+              Of 100 USDC, <strong className="copper">5 goes to the pot</strong> and 95 to you.
             </p>
           </aside>
           <PotStage />
           <aside className="float-card right stack">
-            <span className="small muted">Fixed in the contract</span>
             <p>
               <strong>Anyone</strong> can trigger the buy.
             </p>
@@ -118,7 +115,7 @@ export default function Landing() {
               <h2>Say the number out loud</h2>
               <p>
                 &ldquo;Some of the fees go to the treasury&rdquo; is a promise. A router with a public percentage is a
-                rule. Try one on a payment.
+                rule. Try one on a payment. Nothing is sent.
               </p>
             </div>
           </Reveal>
@@ -142,9 +139,8 @@ export default function Landing() {
           <Reveal delay={90}>
             <ul className="sheets">
               {RECORDS.map((r) => (
-                <li key={r.event}>
+                <li key={r.what}>
                   <strong>{r.what}</strong>
-                  <code>{r.event}</code>
                   <span>{r.holds}</span>
                 </li>
               ))}

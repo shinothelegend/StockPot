@@ -132,10 +132,7 @@ export function Ledger({
 
   return (
     <section className="panel stack" aria-labelledby="ledger-title">
-      <div className="row between">
-        <h2 id="ledger-title">Every movement</h2>
-        <span className="small muted">Rebuilt from onchain events</span>
-      </div>
+      <h2 id="ledger-title">Every movement</h2>
 
       <div className="chips" role="group" aria-label="Filter the record">
         {KINDS.map((k) => (

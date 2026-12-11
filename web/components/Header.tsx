@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Wallet } from "@coinbase/onchainkit/wallet";
 import { useDeployment } from "@/hooks/useDeployment";
+import { ThemeToggle } from "./ThemeToggle";
 import { IS_DEMO } from "@/lib/config";
 
 const PAGES = [
@@ -46,6 +47,7 @@ export function Header() {
             {links}
           </nav>
           <div className="top-end">
+            <ThemeToggle />
             {landing ? (
               <Link className="btn" href={`/treasury${query}`}>
                 Open app

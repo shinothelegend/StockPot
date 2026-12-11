@@ -144,19 +144,18 @@ export function TreasuryView() {
         <Image className="banner-art" src="/art/pot.png" alt="" width={960} height={760} priority />
       </header>
 
-      <div>
-        <SectionTabs tabs={TABS} />
+      {/* A direct child of the page stack, so the tabs stay stuck all the way down. */}
+      <SectionTabs tabs={TABS} />
 
-        <section id="pot" className="anchor stack" style={{ paddingTop: 16 }}>
-          {stocks.error ? (
-            <div className="note warn">Stock names and prices are unavailable: the Tokenized Stocks API did not respond.</div>
-          ) : null}
-          <div>
-            <PotFlow treasury={data} stock={stock} />
-            <Books treasury={data} stock={stock} items={history.items} complete={history.complete} />
-          </div>
-        </section>
-      </div>
+      <section id="pot" className="anchor stack" style={{ marginTop: -24 }}>
+        {stocks.error ? (
+          <div className="note warn">Stock names and prices are unavailable: the Tokenized Stocks API did not respond.</div>
+        ) : null}
+        <div>
+          <PotFlow treasury={data} stock={stock} />
+          <Books treasury={data} stock={stock} items={history.items} complete={history.complete} />
+        </div>
+      </section>
 
       <section id="add" className="anchor stack" aria-labelledby="add-title">
         <h2 id="add-title">Add fees</h2>
