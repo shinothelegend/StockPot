@@ -51,6 +51,8 @@ contract ForkTest is Test {
         uint256 out = treasury.depositAndBuy(100e6, floor);
 
         assertGe(out, floor);
+        // The contract's own price must agree with what the real pool paid, or the floor protects nothing.
+        assertApproxEqRel(floor, (out * 97) / 100, 0.02e18);
         assertEq(treasury.stockBalance(), out);
         assertEq(IERC20(NVDAC).balanceOf(address(treasury)), out);
         assertEq(treasury.pendingInput(), 0);
