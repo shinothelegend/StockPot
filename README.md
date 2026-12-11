@@ -38,8 +38,21 @@ treasury against the real USDC, NVDAc and Aerodrome pool on a copy of Base mainn
 | `contracts/src/FeeToStockTreasury.sol` | Holds fees, buys the stock, enforces a price floor, records who can spend |
 | `contracts/src/FeeRouter.sol` | Splits any payment: a disclosed percentage to the treasury, the rest to you |
 | `contracts/test/` | Unit tests against mocks and fork tests against Base mainnet |
-| `web/` | Next.js dashboard, deposit flow and treasury setup |
+| `web/` | Next.js site: landing page, dashboard, deposit flow and treasury setup |
 | `web/deployment.json` | The addresses and start block the dashboard shows by default |
+
+### Pages
+
+| Route | What it shows |
+| --- | --- |
+| `/` | Landing page: how it works, a split calculator, who can do what, and the live pot once one exists |
+| `/treasury` | The public dashboard. `?treasury=0x…&router=0x…` shows any other treasury |
+| `/deposit` | Deposit and buy, deposit only, or pay through the router |
+| `/configure` | Create a treasury and fee router from a browser wallet |
+| `/demo` | Testnet only: one transaction creates the demo market and treasury |
+
+The pot and coin art is original, rendered by `node web/scripts/render-art.mjs` (a small ray marcher, no image
+service or third-party assets).
 
 ## Which stocks can be bought (checked 10 December 2026)
 

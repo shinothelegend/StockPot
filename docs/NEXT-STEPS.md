@@ -52,7 +52,7 @@ At <https://sepolia.basescan.org/verifyContract>, enter the treasury address, ch
 - [ ] Deposit page: **Pay through router** 20 dUSDC (1 reaches the treasury).
 - [ ] Dashboard: press **Buy**.
 - [ ] Deposit page: **Deposit only** 2 dUSDC, so something is waiting.
-- [ ] The dashboard says **Books balance**.
+- [ ] The dashboard (`/treasury`) says **Books balance**.
 
 If a button shows "Something went wrong", reload, reconnect and try again.
 
