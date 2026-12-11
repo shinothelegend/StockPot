@@ -5,7 +5,7 @@ import { useDeployment } from "@/hooks/useDeployment";
 import { findStock, useStocks } from "@/hooks/useStocks";
 import { useFeeRouter, useTreasury } from "@/hooks/useTreasury";
 import { useTreasuryHistory } from "@/hooks/useTreasuryHistory";
-import { EXPLORER } from "@/lib/config";
+import { EXPLORER, NETWORK_NAME } from "@/lib/config";
 import { short } from "@/lib/format";
 import { Books } from "./Books";
 import { Ledger } from "./Ledger";
@@ -42,7 +42,7 @@ export function TreasuryView() {
   if (treasury.error) {
     return (
       <div className="note bad">
-        Could not read a treasury at {short(address)} on Base. Check the address and your RPC, then reload.
+        Could not read a treasury at {short(address)} on {NETWORK_NAME}. Check the address and your RPC, then reload.
       </div>
     );
   }

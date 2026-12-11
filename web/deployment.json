@@ -1,6 +1,7 @@
 {
-  "chainId": 8453,
+  "chainId": 84532,
   "treasury": null,
   "feeRouter": null,
-  "startBlock": 0
+  "startBlock": 0,
+  "demo": null
 }

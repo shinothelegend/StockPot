@@ -4,6 +4,7 @@ import { Suspense, type ReactNode } from "react";
 import "@coinbase/onchainkit/styles.css";
 import "./globals.css";
 import { Header } from "@/components/Header";
+import { IS_DEMO } from "@/lib/config";
 import { Providers } from "./providers";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
@@ -25,6 +26,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Suspense>
             <Header />
           </Suspense>
+          {IS_DEMO ? (
+            <div className="wrap">
+              <p className="note warn">
+                Testnet demo on Base Sepolia. dUSDC and dNVDAc are test tokens with no value; dNVDAc is not real stock.
+              </p>
+            </div>
+          ) : null}
           <main className="wrap">{children}</main>
           <footer className="foot">
             <div className="wrap">

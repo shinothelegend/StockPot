@@ -7,7 +7,7 @@ import { encodeDeployData, erc20Abi, isAddress, type Address, type Hex } from "v
 import { useAccount, usePublicClient, useReadContract, useSwitchChain, useWalletClient } from "wagmi";
 import { useStocks } from "@/hooks/useStocks";
 import { useStockPools, type StockPool } from "@/hooks/useStockPools";
-import { CHAIN_ID, CL_ROUTER, EXPLORER, USDC } from "@/lib/config";
+import { CHAIN_ID, CL_ROUTER, EXPLORER, IS_DEMO, MARKET, USDC } from "@/lib/config";
 import { feeRouterAbi, feeRouterBytecode, treasuryAbi, treasuryBytecode } from "@/lib/contracts";
 import { short } from "@/lib/format";
 import { StockSelect } from "./StockSelect";
@@ -135,10 +135,24 @@ export function ConfigureForm() {
     }
   }
 
+  if (IS_DEMO && !MARKET) {
+    return (
+      <div className="panel stack" style={{ maxWidth: 560 }}>
+        <h1>Set up the demo first</h1>
+        <p>The testnet needs its test tokens and exchange before a treasury can be created.</p>
+        <div>
+          <Link className="btn" href="/demo">
+            Go to setup
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   if (result) {
     const query = `?treasury=${result.treasury}${result.router ? `&router=${result.router}` : ""}`;
     const json = JSON.stringify(
-      { chainId: CHAIN_ID, treasury: result.treasury, feeRouter: result.router, startBlock: Number(result.startBlock) },
+      { chainId: CHAIN_ID, treasury: result.treasury, feeRouter: result.router, startBlock: Number(result.startBlock), ...(MARKET ? { demo: MARKET } : {}) },
       null,
       2,
     );
@@ -218,7 +232,7 @@ export function ConfigureForm() {
           <div className="field">
             <span className="label">Stock to buy</span>
             <div className="skeleton" style={{ height: 120 }} />
-            <span className="hint">Checking which stocks have an Aerodrome pool…</span>
+            <span className="hint">Checking which stocks have a pool…</span>
           </div>
         )}
         {selected ? <p className="note">Buying {selected.stock.symbol} ({selected.stock.name})</p> : null}

@@ -77,7 +77,7 @@ export function StockSelect({
         {matches.length === 0 ? <li className="muted">No stock with a pool matches.</li> : null}
       </ul>
       <span className="hint">
-        The figure on the right is how much {unit} the Aerodrome pool holds. More means less price impact on a buy.
+        The figure on the right is how much {unit} the exchange pool holds. More means less price impact on a buy.
       </span>
     </div>
   );

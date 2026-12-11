@@ -4,11 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Wallet } from "@coinbase/onchainkit/wallet";
 import { useDeployment } from "@/hooks/useDeployment";
+import { IS_DEMO } from "@/lib/config";
 
 const PAGES = [
   { href: "/", label: "Treasury" },
   { href: "/deposit", label: "Deposit" },
   { href: "/configure", label: "Create" },
+  ...(IS_DEMO ? [{ href: "/demo", label: "Setup" }] : []),
 ];
 
 export function Header() {

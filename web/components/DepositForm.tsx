@@ -7,8 +7,8 @@ import { useBuyQuote } from "@/hooks/useBuyQuote";
 import { useDeployment } from "@/hooks/useDeployment";
 import { findStock, useStocks } from "@/hooks/useStocks";
 import { useFeeRouter, useTreasury } from "@/hooks/useTreasury";
-import { CHAIN_ID, DEFAULT_SLIPPAGE_BPS } from "@/lib/config";
-import { feeRouterAbi, treasuryAbi } from "@/lib/contracts";
+import { CHAIN_ID, DEFAULT_SLIPPAGE_BPS, IS_DEMO } from "@/lib/config";
+import { demoTokenAbi, feeRouterAbi, treasuryAbi } from "@/lib/contracts";
 import { amount, percent, usd } from "@/lib/format";
 import { INPUT_PLACES, STOCK_PLACES } from "./Amount";
 import { call, Send } from "./Send";
@@ -99,6 +99,16 @@ export function DepositForm() {
           </div>
         </div>
 
+        {IS_DEMO && account && balance === 0n ? (
+          <div className="stack">
+            <p className="note">This wallet has no test USDC.</p>
+            <Send
+              label="Get 1,000 test USDC"
+              calls={async () => [call(treasury.inputToken, demoTokenAbi, "mint", [account, parseUnits("1000", decimals)])]}
+              onDone={() => {}}
+            />
+          </div>
+        ) : null}
         <label className="field">
           <span className="label">Amount in {treasury.inputSymbol}</span>
           <input
