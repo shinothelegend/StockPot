@@ -8,6 +8,7 @@ import { Aurora } from "@/components/Aurora";
 import { Header } from "@/components/Header";
 import { PageTransition } from "@/components/PageTransition";
 import { IS_DEMO } from "@/lib/config";
+import { IGNORE_EXTENSION_ERRORS } from "@/lib/extensionErrors";
 import { THEME_SCRIPT } from "@/lib/theme";
 import { Providers } from "./providers";
 
@@ -27,6 +28,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${display.variable} ${body.variable} ${numbers.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {process.env.NODE_ENV === "development" ? (
+          <script dangerouslySetInnerHTML={{ __html: IGNORE_EXTENSION_ERRORS }} />
+        ) : null}
       </head>
       <body>
         <Providers>
