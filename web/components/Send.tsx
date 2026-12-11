@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef } from "react";
+
 import {
   Transaction,
   TransactionButton,
@@ -50,6 +52,9 @@ export function Send({
 }) {
   const { isConnected } = useAccount();
   const queryClient = useQueryClient();
+  // OnchainKit calls onSuccess again on every re-render while the status is "success". Refreshing the data
+  // re-renders, so without this guard it loops and floods the RPC.
+  const handled = useRef("");
 
   if (!isConnected) return <ConnectWallet disconnectedLabel="Connect wallet to continue" />;
 
@@ -59,7 +64,10 @@ export function Send({
       calls={calls}
       // Batching wallets take the suffix as a capability; the type only lists paymasters.
       capabilities={DATA_SUFFIX ? ({ dataSuffix: { value: DATA_SUFFIX, optional: true } } as never) : undefined}
-      onSuccess={() => {
+      onSuccess={({ transactionReceipts }) => {
+        const id = transactionReceipts.map((r) => r.transactionHash).join();
+        if (handled.current === id) return;
+        handled.current = id;
         void queryClient.invalidateQueries();
         onDone?.();
       }}
