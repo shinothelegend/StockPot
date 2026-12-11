@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ConnectWallet } from "@coinbase/onchainkit/wallet";
+import { ConnectButton } from "./ConnectButton";
 import { encodeDeployData } from "viem";
 import { useAccount, usePublicClient, useSwitchChain, useWalletClient } from "wagmi";
 import { CHAIN_ID, IS_DEMO, MARKET } from "@/lib/config";
@@ -89,7 +89,7 @@ export function DemoSetupForm() {
               Create the demo
             </button>
           ) : (
-            <ConnectWallet disconnectedLabel="Connect wallet to set up" />
+            <ConnectButton label="Connect wallet to set up" />
           )}
         </>
       )}

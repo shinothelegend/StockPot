@@ -9,7 +9,7 @@ import {
   TransactionStatusAction,
   TransactionStatusLabel,
 } from "@coinbase/onchainkit/transaction";
-import { ConnectWallet } from "@coinbase/onchainkit/wallet";
+import { ConnectButton } from "./ConnectButton";
 import { useQueryClient } from "@tanstack/react-query";
 import { concatHex, encodeFunctionData, type Abi, type Address, type Hex } from "viem";
 import { useAccount } from "wagmi";
@@ -56,7 +56,7 @@ export function Send({
   // re-renders, so without this guard it loops and floods the RPC.
   const handled = useRef("");
 
-  if (!isConnected) return <ConnectWallet disconnectedLabel="Connect wallet to continue" />;
+  if (!isConnected) return <ConnectButton label="Connect wallet to continue" />;
 
   return (
     <Transaction

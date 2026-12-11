@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ConnectWallet } from "@coinbase/onchainkit/wallet";
+import { ConnectButton } from "./ConnectButton";
 import { encodeDeployData, erc20Abi, isAddress, type Address, type Hex } from "viem";
 import { useAccount, usePublicClient, useReadContract, useSwitchChain, useWalletClient } from "wagmi";
 import { useStocks } from "@/hooks/useStocks";
@@ -298,7 +298,7 @@ export function ConfigureForm() {
             {useRouter ? "Create treasury and router" : "Create treasury"}
           </button>
         ) : (
-          <ConnectWallet disconnectedLabel="Connect wallet to create" />
+          <ConnectButton label="Connect wallet to create" />
         )}
       </form>
 

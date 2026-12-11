@@ -4,8 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useAccount } from "wagmi";
 import { Wallet } from "@coinbase/onchainkit/wallet";
 import { useDeployment } from "@/hooks/useDeployment";
+import { ConnectButton } from "./ConnectButton";
 import { ThemeToggle } from "./ThemeToggle";
 import { IS_DEMO } from "@/lib/config";
 
@@ -19,6 +21,7 @@ const PAGES = [
 export function Header() {
   const path = usePathname();
   const { query } = useDeployment();
+  const { status } = useAccount();
   const [scrolled, setScrolled] = useState(false);
   const landing = path === "/";
 
@@ -53,7 +56,8 @@ export function Header() {
                 Open app
               </Link>
             ) : (
-              <Wallet />
+              // OnchainKit's menu once connected. Before that, a button that no silent wallet can lock.
+              status === "connected" ? <Wallet /> : <ConnectButton />
             )}
           </div>
         </div>
