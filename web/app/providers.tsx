@@ -33,7 +33,8 @@ export function Providers({ children }: { children: ReactNode }) {
         <OnchainKitProvider
           chain={CHAIN}
           apiKey={process.env.NEXT_PUBLIC_ONCHAINKIT_API_KEY}
-          config={{ appearance: { name: "Stockpot", mode: "auto" }, wallet: { display: "modal", supportedWallets: { rabby: true, trust: true, frame: true } } }}
+          // OnchainKit's usage analytics are blocked by CORS on this origin and only fill the console with errors.
+          config={{ analytics: false, appearance:{ name: "Stockpot", mode: "auto" }, wallet: { display: "modal", supportedWallets: { rabby: true, trust: true, frame: true } } }}
         >
           {children}
         </OnchainKitProvider>

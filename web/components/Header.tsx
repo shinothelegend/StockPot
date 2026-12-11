@@ -1,13 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Wallet } from "@coinbase/onchainkit/wallet";
 import { useDeployment } from "@/hooks/useDeployment";
 import { IS_DEMO } from "@/lib/config";
 
 const PAGES = [
-  { href: "/", label: "Treasury" },
+  { href: "/treasury", label: "Treasury" },
   { href: "/deposit", label: "Deposit" },
   { href: "/configure", label: "Create" },
   ...(IS_DEMO ? [{ href: "/demo", label: "Setup" }] : []),
@@ -16,26 +18,49 @@ const PAGES = [
 export function Header() {
   const path = usePathname();
   const { query } = useDeployment();
+  const [scrolled, setScrolled] = useState(false);
+  const landing = path === "/";
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const links = PAGES.map((p) => (
+    <Link key={p.href} href={`${p.href}${query}`} aria-current={path === p.href ? "page" : undefined}>
+      {p.label}
+    </Link>
+  ));
+
   return (
-    <header className="wrap top">
-      <Link className="brand" href={`/${query}`}>
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <path d="M4 9h16v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z" />
-          <path d="M2 9h20M2 13h2M20 13h2" />
-          <path d="M9 5.5c0-1 1-1 1-2.5M14 5.5c0-1 1-1 1-2.5" stroke="var(--copper)" />
-        </svg>
-        Stockpot
-      </Link>
-      <nav className="nav" aria-label="Main">
-        {PAGES.map((p) => (
-          <Link key={p.href} href={`${p.href}${query}`} aria-current={path === p.href ? "page" : undefined}>
-            {p.label}
+    <>
+      <header className="topbar" data-scrolled={scrolled}>
+        <div className="wrap top">
+          <Link className="brand" href="/">
+            <Image src="/art/pot.png" alt="" width={40} height={32} priority />
+            Stockpot
           </Link>
-        ))}
-      </nav>
-      <div className="wallet">
-        <Wallet />
-      </div>
-    </header>
+          <nav className="nav" aria-label="Main">
+            {links}
+          </nav>
+          <div className="top-end">
+            {landing ? (
+              <Link className="btn" href={`/treasury${query}`}>
+                Open app
+              </Link>
+            ) : (
+              <Wallet />
+            )}
+          </div>
+        </div>
+      </header>
+      {landing ? null : (
+        <nav className="tabbar" aria-label="Pages">
+          {links}
+        </nav>
+      )}
+    </>
   );
 }

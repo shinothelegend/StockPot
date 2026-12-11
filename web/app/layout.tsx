@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
+import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import "@coinbase/onchainkit/styles.css";
 import "./globals.css";
@@ -23,19 +24,32 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${display.variable} ${body.variable} ${numbers.variable}`}>
       <body>
         <Providers>
+          {IS_DEMO ? (
+            <p className="demo-strip">
+              <span className="wrap" style={{ display: "block" }}>
+                Testnet demo on Base Sepolia. dUSDC and dNVDAc are test tokens with no value; dNVDAc is not real stock.
+              </span>
+            </p>
+          ) : null}
           <Suspense>
             <Header />
           </Suspense>
-          {IS_DEMO ? (
-            <div className="wrap">
-              <p className="note warn">
-                Testnet demo on Base Sepolia. dUSDC and dNVDAc are test tokens with no value; dNVDAc is not real stock.
-              </p>
-            </div>
-          ) : null}
-          <main className="wrap">{children}</main>
+          <main>{children}</main>
           <footer className="foot">
-            <div className="wrap">
+            <div className="wrap stack">
+              <div className="foot-grid">
+                <Link className="brand" href="/">
+                  Stockpot
+                </Link>
+                <nav aria-label="Footer">
+                  <Link href="/treasury">Treasury</Link>
+                  <Link href="/deposit">Deposit</Link>
+                  <Link href="/configure">Create</Link>
+                  <a href="https://github.com/shinothelegend/StockPot" target="_blank" rel="noreferrer">
+                    Source code
+                  </a>
+                </nav>
+              </div>
               <p>
                 Coinbase Tokenized Stocks are available only to eligible persons in jurisdictions outside the United
                 States. Nothing here is investment advice. The contracts are not audited.
