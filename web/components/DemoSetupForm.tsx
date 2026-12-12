@@ -5,14 +5,15 @@ import Link from "next/link";
 import { useState } from "react";
 import { ConnectButton } from "./ConnectButton";
 import { encodeDeployData } from "viem";
-import { useAccount, usePublicClient, useSwitchChain, useWalletClient } from "wagmi";
+import { useAccount, usePublicClient, useConfig, useSwitchChain } from "wagmi";
+import { sendTransaction } from "wagmi/actions";
 import { CHAIN_ID, IS_DEMO, MARKET } from "@/lib/config";
 import { demoSetupAbi, demoSetupBytecode } from "@/lib/contracts";
 
 /** Testnet demo: one transaction creates the test tokens and exchange, the treasury and the fee router. */
 export function DemoSetupForm() {
   const { address: account, chainId } = useAccount();
-  const { data: wallet } = useWalletClient();
+  const config = useConfig();
   const client = usePublicClient({ chainId: CHAIN_ID });
   const { switchChainAsync } = useSwitchChain();
 
@@ -28,9 +29,10 @@ export function DemoSetupForm() {
     try {
       if (chainId !== CHAIN_ID) await switchChainAsync({ chainId: CHAIN_ID });
       setStatus("Confirm the transaction in your wallet…");
-      const hash = await wallet!.sendTransaction({
+      // Takes the wallet as it is now, after any network switch.
+      const hash = await sendTransaction(config, {
         data: encodeDeployData({ abi: demoSetupAbi, bytecode: demoSetupBytecode, args: [name.trim()] }),
-        chain: wallet!.chain,
+        chainId: CHAIN_ID,
       });
       setStatus("Waiting for the transaction…");
       const receipt = await client!.waitForTransactionReceipt({ hash });
@@ -85,7 +87,7 @@ export function DemoSetupForm() {
           {error ? <p className="note bad">{error}</p> : null}
           {status ? <p className="note" role="status">{status}</p> : null}
           {account ? (
-            <button type="button" className="btn" disabled={!name.trim() || !!status || !wallet} onClick={() => void create()}>
+            <button type="button" className="btn" disabled={!name.trim() || !!status} onClick={() => void create()}>
               Create the demo
             </button>
           ) : (

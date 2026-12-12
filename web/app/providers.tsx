@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { base, baseSepolia } from "viem/chains";
 import { createConfig, fallback, http, WagmiProvider } from "wagmi";
 import { coinbaseWallet, injected } from "wagmi/connectors";
+import { SettleRestoredWallet } from "@/components/SettleRestoredWallet";
 import { CHAIN, FALLBACK_RPC_URL, RPC_URL } from "@/lib/config";
 
 const primary = http(RPC_URL, { batch: { batchSize: 10 }, retryCount: 4 });
@@ -29,6 +30,7 @@ export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());
   return (
     <WagmiProvider config={wagmi}>
+      <SettleRestoredWallet />
       <QueryClientProvider client={queryClient}>
         <OnchainKitProvider
           chain={CHAIN}

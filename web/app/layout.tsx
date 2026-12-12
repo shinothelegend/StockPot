@@ -27,9 +27,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${numbers.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* Wallet extensions add their own scripts here before React loads, and React then compares them with ours. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} suppressHydrationWarning />
         {process.env.NODE_ENV === "development" ? (
-          <script dangerouslySetInnerHTML={{ __html: IGNORE_EXTENSION_ERRORS }} />
+          <script dangerouslySetInnerHTML={{ __html: IGNORE_EXTENSION_ERRORS }} suppressHydrationWarning />
         ) : null}
       </head>
       <body>

@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { ConnectButton } from "./ConnectButton";
 import { encodeDeployData, erc20Abi, isAddress, type Address, type Hex } from "viem";
-import { useAccount, usePublicClient, useReadContract, useSwitchChain, useWalletClient } from "wagmi";
+import { useAccount, usePublicClient, useReadContract, useConfig, useSwitchChain } from "wagmi";
+import { sendTransaction } from "wagmi/actions";
 import { useStocks } from "@/hooks/useStocks";
 import { useStockPools, type StockPool } from "@/hooks/useStockPools";
 import { CHAIN_ID, CL_ROUTER, EXPLORER, IS_DEMO, MARKET, USDC } from "@/lib/config";
@@ -48,7 +49,7 @@ function AddressField({
 
 export function ConfigureForm() {
   const { address: account, chainId } = useAccount();
-  const { data: wallet } = useWalletClient();
+  const config = useConfig();
   const client = usePublicClient({ chainId: CHAIN_ID });
   const { switchChainAsync } = useSwitchChain();
 
@@ -82,7 +83,8 @@ export function ConfigureForm() {
     !!selected && !!input && nameOk && routerOk && isAddress(spenderAddress) && isAddress(ownerAddress) && !status;
 
   async function deploy(data: Hex) {
-    const hash = await wallet!.sendTransaction({ data, chain: wallet!.chain });
+    // Takes the wallet as it is now, after any network switch.
+    const hash = await sendTransaction(config, { data, chainId: CHAIN_ID });
     const receipt = await client!.waitForTransactionReceipt({ hash });
     if (receipt.status !== "success" || !receipt.contractAddress) {
       throw new Error("The deployment transaction did not create a contract.");
