@@ -1,7 +1,11 @@
 {
   "chainId": 84532,
-  "treasury": null,
-  "feeRouter": null,
-  "startBlock": 0,
-  "demo": null
+  "treasury": "0xcc029A22B39ED273680EE11B1c144B59F3544b37",
+  "feeRouter": "0xB48c35b77eEb3a5eFC8D918f16e0efa58b8d4b2A",
+  "startBlock": 70681553,
+  "demo": {
+    "usdc": "0xae3aAff54D0e39857E96De020A7a71F8167A6dBF",
+    "stock": "0x105369314386fA969a5fa89e7F0525AA1aeEC06b",
+    "exchange": "0x8acFE4135dA7CE10F6fb3bad70bde586958F9324"
+  }
 }
